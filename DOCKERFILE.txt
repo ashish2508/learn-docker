@@ -1,0 +1,31 @@
+## **Pin specific versions**
+
+- Base images (either major+minor OR SHA256 hash)
+  - System Dependencies
+  - Application Dependencies
+- Use small + secure base images
+
+## **Protect the layer cache**
+
+- Order commands by frequency of change
+- COPY dependency requirements file → install deps → copy remaining source code
+- Use cache mounts
+- Use COPY `--link`
+- Combine steps that are always linked (use heredocs to improve tidiness)
+
+## **Be explicit**
+
+- Set working directory with WORKDIR
+- Indicate standard port with EXPOSE
+- Set default environment variables with ENV
+
+## **Avoid unnecessary files**
+
+- Use .dockerignore
+- COPY specific files
+- Use non-root USER
+
+## **Install only production dependencies**
+
+- Avoid leaking sensitive information
+- Leverage multi-stage builds
